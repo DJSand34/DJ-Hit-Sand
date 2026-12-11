@@ -3,212 +3,522 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DJ Hit Sand — Lecteur MP3</title>
+  <title>DJ Hit Sand — Lecteur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    :root {
+      --bg-paper: #f5efe3;
+      --bg-card: #fffdf8;
+      --bg-ink: #171614;
+      --text-main: #171614;
+      --text-muted: #686259;
+      --accent: #e0532c;
+      --accent-dark: #b93d1b;
+      --gold: #e8b84b;
+      --mint: #238c68;
+      --border: #171614;
+      --shadow: 6px 6px 0px #171614;
+      --shadow-sm: 3px 3px 0px #171614;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(232, 184, 75, 0.28), transparent 36%),
+        radial-gradient(circle at 88% 84%, rgba(224, 83, 44, 0.16), transparent 40%),
+        radial-gradient(rgba(23, 22, 20, 0.08) 1px, transparent 1px);
+      background-size: auto, auto, 18px 18px;
+    }
+
+    .game-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg-card);
+      border: 2.5px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-top {
       display: flex;
       align-items: center;
-      justify-content: center;
-      background: #0f1021;
-      color: #ffffff;
-      padding: 20px;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px;
+      background: var(--bg-ink);
+      color: var(--bg-paper);
+      border-bottom: 2px solid var(--border);
     }
-    .card {
-      width: 100%;
-      max-width: 420px;
-      background: #1b1d36;
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 20px;
-      padding: 24px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+
+    .game-name {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .badge {
-      display: inline-block;
-      background: rgba(255, 79, 163, 0.18);
-      color: #ff77b7;
-      padding: 6px 12px;
+
+    .game-dot {
+      width: 10px;
+      height: 10px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 12px;
+      background: var(--gold);
+      box-shadow: 0 0 0 2px rgba(232, 184, 75, 0.25);
     }
-    h1 { margin: 0 0 8px; font-size: 1.5rem; }
-    .status { color: #b8bdd9; font-size: 0.95rem; margin-bottom: 20px; min-height: 1.4em; }
-    .modes {
+
+    .card-badge {
+      background: var(--gold);
+      color: var(--bg-ink);
+      border: 1.5px solid var(--bg-ink);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .card-body {
+      padding: 24px 20px 22px;
+      text-align: center;
+    }
+
+    .card-number-hero {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 124px;
+      padding: 12px 20px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      background: #fff4d6;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-number-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .card-number-value {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 2.3rem;
+      line-height: 1.05;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .track-title {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.55rem;
+      line-height: 1.2;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .track-artist {
+      margin: 6px 0 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .track-meta-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #f5efe3;
+      color: var(--text-main);
+    }
+
+    .mode-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-top: 22px;
     }
-    button.mode-btn {
+
+    .mode-btn {
       padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.16);
-      background: #252849;
-      color: #fff;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button.mode-btn.active {
-      background: #ff4fa3;
-      border-color: #ff4fa3;
-      color: #fff;
-    }
-    button.play-btn {
-      width: 100%;
-      padding: 16px;
-      font-size: 1.1rem;
-      font-weight: 700;
-      border: none;
       border-radius: 14px;
-      background: linear-gradient(135deg, #ff4fa3, #7c5cff);
-      color: #fff;
-      cursor: pointer;
-    }
-    .timer {
-      margin-top: 16px;
-      font-size: 1.4rem;
+      border: 2px solid var(--border);
+      background: #f5efe3;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
-      color: #ffd166;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.12s ease;
     }
-    .error { color: #ff6b6b; margin-top: 12px; font-size: 0.9rem; }
+
+    .mode-btn.active {
+      background: var(--gold);
+      box-shadow: var(--shadow-sm);
+      transform: translate(-1px, -1px);
+    }
+
+    .play-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 16px 20px;
+      border-radius: 18px;
+      border: 2.5px solid var(--border);
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, background-color 0.12s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .play-btn:hover {
+      background: var(--accent-dark);
+    }
+
+    .play-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--border);
+    }
+
+    .progress-box {
+      margin-top: 18px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: #ede5d5;
+      border: 2px solid var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--mint);
+      transition: width 0.15s linear;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-msg {
+      min-height: 22px;
+      margin: 12px 0 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .status-msg.error {
+      color: #b91c1c;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      background: #f5efe3;
+      border-top: 2px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .nav-link {
+      color: var(--text-main);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .nav-link:hover {
+      background: var(--gold);
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="badge" id="track-badge">CARTE #—</div>
-    <h1 id="track-title">DJ Hit Sand</h1>
-    <div class="status" id="status-text">Prêt à lancer le morceau</div>
+  <main class="game-card" aria-label="Lecteur DJ Hit Sand">
+    <header class="card-top">
+      <div class="game-name">
+        <span class="game-dot" aria-hidden="true"></span>
+        <span>DJ Hit Sand</span>
+      </div>
+      <span class="card-badge" id="topBadge">CARTE #1</span>
+    </header>
 
-    <div class="modes">
-      <button type="button" class="mode-btn active" id="btn-30s" onclick="setMode('30s')">Extrait 30 s</button>
-      <button type="button" class="mode-btn" id="btn-full" onclick="setMode('full')">Complet</button>
-    </div>
+    <section class="card-body">
+      <div class="card-number-hero">
+        <span class="card-number-label">Carte n°</span>
+        <span class="card-number-value" id="cardNumberDisplay">#1</span>
+      </div>
 
-    <button type="button" class="play-btn" id="play-btn" onclick="togglePlay()">▶ Lecture</button>
-    <div class="timer" id="timer-text">00 / 30 s</div>
-    <div class="error" id="error-text"></div>
-  </div>
+      <h1 class="track-title" id="trackTitle">Piste #1</h1>
+      <p class="track-artist" id="trackArtist">Artiste à définir</p>
 
-  <audio id="audio-player" preload="none"></audio>
+      <div class="track-meta-pills">
+        <span class="pill" id="trackYear">Édition DJ Hit Sand</span>
+        <span class="pill" id="trackModePill">Mode : Extrait 30 s</span>
+      </div>
+
+      <div class="mode-switch" role="group" aria-label="Durée d'écoute">
+        <button type="button" class="mode-btn active" id="mode30Btn" data-mode="30">Extrait 30 s</button>
+        <button type="button" class="mode-btn" id="modeFullBtn" data-mode="full">Complet</button>
+      </div>
+
+      <button type="button" class="play-btn" id="playBtn">
+        <span id="playIcon">▶</span>
+        <span id="playLabel">Lecture</span>
+      </button>
+
+      <div class="progress-box">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="time-row">
+          <span id="currentTime">00:00</span>
+          <span id="targetTime">00:30</span>
+        </div>
+      </div>
+
+      <p class="status-msg" id="statusMsg" role="status"></p>
+    </section>
+
+    <footer class="card-footer">
+      <a class="nav-link" id="prevCardLink" href="?id=1">← Préc.</a>
+      <span id="footerIdLabel">ID : 1</span>
+      <a class="nav-link" id="nextCardLink" href="?id=2">Suiv. →</a>
+    </footer>
+  </main>
+
+  <audio id="audioPlayer" preload="metadata"></audio>
 
   <script>
-    // 1. Dépôt ou dossier où sont hébergés vos fichiers MP3 (1.mp3, 2.mp3, etc.)
+    const GAME_NAME = "DJ Hit Sand";
     const AUDIO_BASE_URL = "https://djsand34.github.io/dj-hit-sand-audio/";
+    const SNIPPET_SECONDS = 30;
 
-    // 2. Optionnel : surcharger certains IDs avec une URL spécifique ou un nom masqué
-    // Exemple : 1: "https://.../1-a8f9k2.mp3"
-    const customSources = {};
+    // Personnalisez ici vos titres, artistes et années pour chaque ID de carte :
+    const TRACKS = {
+      1: {
+        title: "Titre de la piste #1",
+        artist: "Artiste #1",
+        year: "Année"
+      },
+      2: {
+        title: "Titre de la piste #2",
+        artist: "Artiste #2",
+        year: "Année"
+      },
+      3: {
+        title: "Upside Down (Extended Mix)",
+        artist: "Diana Ross",
+        year: "1980"
+      }
+    };
 
     const params = new URLSearchParams(window.location.search);
-    const trackId = (params.get("id") || "").trim();
+    const rawId = (params.get("id") || "1").trim();
+    const safeId = rawId || "1";
+    const numericId = Number(safeId);
+    const isNumber = Number.isInteger(numericId) && numericId > 0;
 
-    const audio = document.getElementById("audio-player");
-    const badgeEl = document.getElementById("track-badge");
-    const titleEl = document.getElementById("track-title");
-    const statusEl = document.getElementById("status-text");
-    const playBtn = document.getElementById("play-btn");
-    const timerEl = document.getElementById("timer-text");
-    const errorEl = document.getElementById("error-text");
-    const btn30s = document.getElementById("btn-30s");
-    const btnFull = document.getElementById("btn-full");
+    const trackInfo = TRACKS[safeId] || {
+      title: `Piste #${safeId}`,
+      artist: "Artiste à définir",
+      year: GAME_NAME
+    };
 
-    let mode = "30s"; // "30s" ou "full"
-    let startOffset = 0;
+    let mode = "30"; // "30" ou "full"
+    const audio = document.getElementById("audioPlayer");
+    const topBadge = document.getElementById("topBadge");
+    const cardNumberDisplay = document.getElementById("cardNumberDisplay");
+    const trackTitleEl = document.getElementById("trackTitle");
+    const trackArtistEl = document.getElementById("trackArtist");
+    const trackYearEl = document.getElementById("trackYear");
+    const trackModePill = document.getElementById("trackModePill");
+    const mode30Btn = document.getElementById("mode30Btn");
+    const modeFullBtn = document.getElementById("modeFullBtn");
+    const playBtn = document.getElementById("playBtn");
+    const playIcon = document.getElementById("playIcon");
+    const playLabel = document.getElementById("playLabel");
+    const progressFill = document.getElementById("progressFill");
+    const currentTimeEl = document.getElementById("currentTime");
+    const targetTimeEl = document.getElementById("targetTime");
+    const statusMsg = document.getElementById("statusMsg");
+    const footerIdLabel = document.getElementById("footerIdLabel");
+    const prevCardLink = document.getElementById("prevCardLink");
+    const nextCardLink = document.getElementById("nextCardLink");
 
-    function getAudioUrl(id) {
-      if (!id) return "";
-      if (customSources[id]) return customSources[id];
-      return `${AUDIO_BASE_URL}${encodeURIComponent(id)}.mp3`;
+    document.title = `${GAME_NAME} — Carte #${safeId}`;
+    topBadge.textContent = `CARTE #${safeId}`;
+    cardNumberDisplay.textContent = `#${safeId}`;
+    trackTitleEl.textContent = trackInfo.title;
+    trackArtistEl.textContent = trackInfo.artist;
+    trackYearEl.textContent = trackInfo.year || GAME_NAME;
+    footerIdLabel.textContent = `ID : ${safeId}`;
+
+    if (isNumber) {
+      const prevId = Math.max(1, numericId - 1);
+      const nextId = numericId + 1;
+      prevCardLink.href = `?id=${prevId}`;
+      nextCardLink.href = `?id=${nextId}`;
+    } else {
+      prevCardLink.style.visibility = "hidden";
+      nextCardLink.style.visibility = "hidden";
     }
 
-    function setMode(newMode) {
-      mode = newMode;
-      btn30s.classList.toggle("active", mode === "30s");
-      btnFull.classList.toggle("active", mode === "full");
-      updateTimerDisplay(0);
+    audio.src = `${AUDIO_BASE_URL}${encodeURIComponent(safeId)}.mp3`;
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "00:00";
+      const total = Math.floor(sec);
+      const mins = Math.floor(total / 60);
+      const secs = total % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
     }
 
-    function updateTimerDisplay(elapsedSeconds) {
-      if (mode === "30s") {
-        const current = Math.min(30, Math.floor(elapsedSeconds));
-        timerEl.textContent = `${String(current).padStart(2, "0")} / 30 s`;
-      } else {
-        const current = Math.floor(elapsedSeconds);
-        const mins = Math.floor(current / 60);
-        const secs = current % 60;
-        timerEl.textContent = `${mins}:${String(secs).padStart(2, "0")} (Complet)`;
+    function getActiveLimit() {
+      if (mode === "30") return SNIPPET_SECONDS;
+      if (Number.isFinite(audio.duration) && audio.duration > 0) return audio.duration;
+      return SNIPPET_SECONDS;
+    }
+
+    function updateModeUI() {
+      const is30 = mode === "30";
+      mode30Btn.classList.toggle("active", is30);
+      modeFullBtn.classList.toggle("active", !is30);
+      trackModePill.textContent = is30 ? "Mode : Extrait 30 s" : "Mode : Complet";
+      targetTimeEl.textContent = is30 ? formatTime(SNIPPET_SECONDS) : formatTime(audio.duration);
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const current = audio.currentTime || 0;
+      const limit = getActiveLimit();
+      currentTimeEl.textContent = formatTime(current);
+      if (!audio.paused && mode === "30" && current >= SNIPPET_SECONDS) {
+        audio.pause();
+        audio.currentTime = 0;
+        setPlayingUI(false);
+        statusMsg.textContent = "Fin de l'extrait de 30 s.";
       }
+      const pct = limit > 0 ? Math.min(100, (current / limit) * 100) : 0;
+      progressFill.style.width = `${pct}%`;
     }
 
-    function initTrack() {
-      if (!trackId) {
-        badgeEl.textContent = "AUCUN ID";
-        titleEl.textContent = "Carte non reconnue";
-        statusEl.textContent = "Ajoutez ?id=1 dans l'adresse";
-        playBtn.disabled = true;
-        return;
-      }
-
-      badgeEl.textContent = `CARTE #${trackId}`;
-      titleEl.textContent = `Piste #${trackId}`;
-      audio.src = getAudioUrl(trackId);
+    function setPlayingUI(isPlaying) {
+      playIcon.textContent = isPlaying ? "❚❚" : "▶";
+      playLabel.textContent = isPlaying ? "Pause" : "Lecture";
     }
 
-    async function togglePlay() {
-      errorEl.textContent = "";
-      if (!audio.src) return;
+    mode30Btn.addEventListener("click", () => {
+      mode = "30";
+      updateModeUI();
+    });
 
+    modeFullBtn.addEventListener("click", () => {
+      mode = "full";
+      updateModeUI();
+    });
+
+    playBtn.addEventListener("click", async () => {
+      statusMsg.classList.remove("error");
       if (!audio.paused) {
         audio.pause();
-        playBtn.textContent = "▶ Reprendre";
-        statusEl.textContent = "En pause";
+        setPlayingUI(false);
+        statusMsg.textContent = "En pause.";
         return;
+      }
+
+      if (mode === "30" && audio.currentTime >= SNIPPET_SECONDS) {
+        audio.currentTime = 0;
       }
 
       try {
-        if (audio.ended || (mode === "30s" && audio.currentTime - startOffset >= 30)) {
-          audio.currentTime = 0;
-          startOffset = 0;
-        } else if (audio.currentTime === 0) {
-          startOffset = 0;
-        }
         await audio.play();
-        playBtn.textContent = "⏸ Pause";
-        statusEl.textContent = "Lecture en cours (sans pub)";
+        setPlayingUI(true);
+        statusMsg.textContent = `Lecture en cours (${safeId}.mp3)`;
       } catch (err) {
-        errorEl.textContent = "Impossible de lire le fichier MP3. Vérifiez que le fichier existe bien sur votre dépôt audio.";
+        setPlayingUI(false);
+        statusMsg.classList.add("error");
+        statusMsg.textContent = `Impossible de lire ${safeId}.mp3 sur le dépôt audio.`;
       }
-    }
+    });
+
+    audio.addEventListener("loadedmetadata", () => {
+      updateModeUI();
+    });
 
     audio.addEventListener("timeupdate", () => {
-      const elapsed = Math.max(0, audio.currentTime - startOffset);
-      updateTimerDisplay(elapsed);
-
-      if (mode === "30s" && elapsed >= 30) {
-        audio.pause();
-        playBtn.textContent = "↻ Rejouer 30 s";
-        statusEl.textContent = "Extrait de 30 secondes terminé";
-      }
+      updateProgress();
     });
 
     audio.addEventListener("ended", () => {
-      playBtn.textContent = "↻ Rejouer";
-      statusEl.textContent = "Morceau terminé";
+      audio.currentTime = 0;
+      setPlayingUI(false);
+      updateProgress();
+      statusMsg.textContent = "Piste terminée.";
     });
 
     audio.addEventListener("error", () => {
-      errorEl.textContent = `Fichier introuvable pour l'ID "${trackId}" (${audio.src}).`;
-      playBtn.textContent = "▶ Lecture";
-      statusEl.textContent = "Erreur de chargement audio";
+      setPlayingUI(false);
+      statusMsg.classList.add("error");
+      statusMsg.textContent = `Fichier ${safeId}.mp3 introuvable ou illisible sur dj-hit-sand-audio.`;
     });
 
-    initTrack();
+    updateModeUI();
   </script>
 </body>
 </html>
